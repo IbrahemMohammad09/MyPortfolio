@@ -21,7 +21,7 @@ const ProjectsSections = () => {
   return <section
     id="work"
     ref={sectionRef}
-    className={`py-24 px-6 ${
+    className={`pb-24 px-6 ${
         isDarkMode ? "bg-gray-95 text-white" : "bg-gray-50 text-gray-900"
     } relative overflow-hidden`}
   >
@@ -53,7 +53,7 @@ const ProjectsSections = () => {
             isDarkMode ? "text-gray-500" : "text-gray-600"
           } mb-4`}
         >
-          Featured Work
+          Projects
         </motion.div>
 
         <motion.h2

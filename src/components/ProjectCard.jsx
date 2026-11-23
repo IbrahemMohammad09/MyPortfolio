@@ -3,6 +3,8 @@ import { ExternalLink } from "lucide-react"
 import { FiGithub } from "react-icons/fi"
 
 const ProjectCard = ({ project, index, isDarkMode }) => {
+  const isCompleted = project.status === "Completed"
+
   const cardVariants = {
     hidden: { y: 20, opacity: 0 },
     visible: {
@@ -40,14 +42,16 @@ const ProjectCard = ({ project, index, isDarkMode }) => {
             className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-105"
           />
 
-          {/* Featured Badge */}
-          {project.featured && (
-            <div className="absolute top-4 left-4">
-              <span className="bg-blue-500 text-white text-xs px-3 py-1 rounded-full font-medium">
-                Featured
-              </span>
-            </div>
-          )}
+          {/* Project Status */}
+          <div className="absolute top-4 left-4">
+            <span
+              className={`text-white text-xs px-3 py-1 rounded-full font-medium ${
+                isCompleted ? "bg-emerald-600" : "bg-amber-500"
+              }`}
+            >
+              {isCompleted ? "Completed" : "In Development"}
+            </span>
+          </div>
 
           {/* Category Badge */}
           <div className="absolute top-4 right-4">

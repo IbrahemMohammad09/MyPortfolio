@@ -53,7 +53,7 @@ const AboutSections = () => {
     <section
         id="about"
         ref={sectionRef}
-        className={`py-24 px-6 ${
+        className={`pb-24 px-6 ${
             isDarkMode ? "bg-gray-900 text-white" : "bg-white text-gray-900"
         } relative overflow-hidden`}
     >
@@ -114,24 +114,22 @@ const AboutSections = () => {
                                 : "bg-gray-50/80 border-gray-200 backdrop-blue-sm"
                         }`}
                     >
-                        <h3 className="text-2xl font-medium mb-6">My Mission</h3>
+                        <h3 className="text-2xl font-medium mb-6">Professional Profile</h3>
                         <p 
                             className={`text-lg leading-relaxed mb-6 ${
                                 isDarkMode ? "text-gray-300" : "text-gray-700"
                             }`}
                         >
-                            I believe technology should serve as a bridge that connects people and solves real-world challenges. 
-                            My passion lies in creating digital experiences that are not only functional, but also intuitive, enjoyable, 
-                            and accessible to everyone.
+                            I’m a frontend developer with more than three years of experience building web applications with React.js.
+                            Since March 2023, I’ve worked at Spark Engineering Company, where I currently serve as Web Development Lead.
                         </p>
                         <p
                             className={`text-base leading-relaxed ${
                                 isDarkMode ? "text-gray-400" : "text-gray-600"
                             }`}
                         >
-                            When I’m not coding, I’m exploring new frameworks, contributing to open-source projects, 
-                            or mentoring aspiring developers. I’m driven by the continuous evolution of web technologies 
-                            and the limitless opportunities they offer to build meaningful and impactful digital solutions.
+                            I lead a five-member web development team, coordinate tasks and deadlines, and help maintain code quality and performance.
+                            I also mentor team members and am currently expanding my skills in Node.js, Express.js, and MongoDB.
                         </p>
                     </motion.div>
 
@@ -186,7 +184,7 @@ const AboutSections = () => {
                             <img src={SEGNATURE} alt="ibrahem.a.mohammad" className="w-28"/>
                         </div>
                         <div className="text-lg font-medium text-blue-500 mt-2">
-                            Ibrahem A Mohammad
+                            Ibrahem Mohammad
                         </div>
                     </motion.div>
 
@@ -235,7 +233,7 @@ const AboutSections = () => {
                                             : "bg-white/80 border-gray-200 group-hover:border-gray-300 group-hover:bg-gray-white"
                                     } backdrop-blur-sm`}
                                 >
-                                    <div className="flex items-center justify-between mb-2">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                                         <h4 className="text-xl font-medium">{step.title}</h4>
                                         <span
                                             className={`text-sm px-3 py-1 rounded-full ${
