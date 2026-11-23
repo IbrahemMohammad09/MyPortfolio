@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { motion, useInView, useScroll, useTransform } from "framer-motion"
 import { useTheme } from "../../context/ThemeContext"
-import { JOURNEY_STEPS, PASSIONS } from "../../utils/data"
+import { COURSES, JOURNEY_STEPS, PASSIONS } from "../../utils/data"
 
 import SEGNATURE from '../../assets/images/signature.png'
 import { containerVariants, itemVariants } from "../../utils/helper"
@@ -202,15 +202,16 @@ const AboutSections = () => {
                         My Developer Journey
                     </h3>
 
-                    {/* Time Line  */}
-                    <div
-                        className={`absolute left-8 top-16 bottom-0 w-px ${
-                            isDarkMode ? "bg-gray-700" : "bg-gray-300"
-                        }`}
-                    />
+                    <div className="relative">
+                        {/* Time Line */}
+                        <div
+                            className={`absolute left-8 top-8 bottom-8 w-px ${
+                                isDarkMode ? "bg-gray-700" : "bg-gray-300"
+                            }`}
+                        />
 
-                    <div className="space-y-8">
-                        {JOURNEY_STEPS.map((step, index) => (
+                        <div className="space-y-8">
+                            {JOURNEY_STEPS.map((step, index) => (
                             <motion.div
                                 key={step.id}
                                 variants={stepVariants}
@@ -263,8 +264,58 @@ const AboutSections = () => {
                                     </p>
                                 </div>
                             </motion.div>
-                        ))}
+                            ))}
+                        </div>
                     </div>
+
+                    <motion.div variants={stepVariants} className="mt-12">
+                        <h3 className="text-xl font-medium mb-6">
+                            Courses &amp; Certifications
+                        </h3>
+                        <div className="grid sm:grid-cols-2 gap-4">
+                            {COURSES.map((course) => (
+                                <motion.a
+                                    key={course.title}
+                                    variants={stepVariants}
+                                    whileHover={{ y: -3 }}
+                                    href={course.verificationUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`Verify ${course.title} certificate from ${course.provider}`}
+                                    className={`block rounded-xl border p-4 transition-colors ${
+                                        isDarkMode
+                                            ? "bg-gray-800/50 border-gray-700 hover:border-blue-500"
+                                            : "bg-white/80 border-gray-200 hover:border-blue-400"
+                                    }`}
+                                >
+                                    <div className="flex items-start justify-between gap-3">
+                                        <h4 className="text-sm font-medium leading-snug">
+                                            {course.title}
+                                        </h4>
+                                        <span
+                                            className={`shrink-0 text-xs px-2 py-1 rounded-full ${
+                                                isDarkMode
+                                                    ? "bg-gray-700 text-gray-300"
+                                                    : "bg-gray-100 text-gray-600"
+                                            }`}
+                                        >
+                                            {course.year}
+                                        </span>
+                                    </div>
+                                    <p
+                                        className={`mt-2 text-xs ${
+                                            isDarkMode ? "text-gray-400" : "text-gray-600"
+                                        }`}
+                                    >
+                                        {course.provider}
+                                    </p>
+                                    <span className="mt-3 inline-block text-xs font-medium text-blue-500">
+                                        Verify certificate ↗
+                                    </span>
+                                </motion.a>
+                            ))}
+                        </div>
+                    </motion.div>
                 </motion.div>
             </div>
 

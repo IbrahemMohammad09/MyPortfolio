@@ -1,7 +1,6 @@
 import {
   Code2,
   GraduationCap,
-  Laptop,
   Heart,
   Coffee,
   BookOpen,
@@ -157,19 +156,6 @@ export const JOURNEY_STEPS = [
     color: "bg-[#00FFFF]",
   },
   {
-    id: 2,
-    year: "2023",
-    title: "Studying a set of courses",
-    company: {
-      title: "Coursera",
-      url: "https://www.coursera.org/user/dbb6fd84242c9d3eed3c161fb5540017",
-    },
-    description:
-      "I have completed a diverse set of courses and developed a wide range of projects.",
-    icon: Laptop,
-    color: "bg-[#2563EB]",
-  },
-  {
     id: 1,
     year: "2016 - 2022",
     title: "Bachelor's Degree",
@@ -181,6 +167,51 @@ export const JOURNEY_STEPS = [
       "Bachelor's degree in Information Engineering, specializing in Software Engineering and Systems Analysis. Final average: 70%.",
     icon: GraduationCap,
     color: "bg-[#00BFFF]",
+  },
+];
+
+export const COURSES = [
+  {
+    title: "Advanced React",
+    provider: "Meta",
+    year: "2024",
+    verificationUrl: "https://coursera.org/verify/FVCA3KFGEKEP",
+  },
+  {
+    title: "React Basics",
+    provider: "Meta",
+    year: "2024",
+    verificationUrl: "https://coursera.org/verify/YD38XT9X4KVN",
+  },
+  {
+    title: "Developing Front-End Apps with React",
+    provider: "IBM",
+    year: "2023",
+    verificationUrl: "https://coursera.org/verify/DWAAXMY4C58Y",
+  },
+  {
+    title: "Bootstrap 5 Tutorial",
+    provider: "W3Schools",
+    year: "2023",
+    verificationUrl: "https://coursera.org/verify/7PGUFU5B75HE",
+  },
+  {
+    title: "Introduction to Web Development with HTML, CSS, JavaScript",
+    provider: "IBM",
+    year: "2023",
+    verificationUrl: "https://coursera.org/verify/WX3SH6PLNWPJ",
+  },
+  {
+    title: "Getting Started with Git and GitHub",
+    provider: "IBM",
+    year: "2023",
+    verificationUrl: "https://coursera.org/verify/SLP88HJTEFLB",
+  },
+  {
+    title: "Introduction to Cloud Computing",
+    provider: "IBM",
+    year: "2023",
+    verificationUrl: "https://coursera.org/verify/2PR8S738WLVS",
   },
 ];
 
