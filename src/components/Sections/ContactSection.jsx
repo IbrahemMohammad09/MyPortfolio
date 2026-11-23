@@ -47,7 +47,7 @@ const ContactSection = () => {
 
   const SERVICE_ID = "service_e13jakf";
   const TEMPLATE_ID = "template_br0y8s4";
-  const PUBLIC_KEY = "5vJT1QDohQIqCsVh5";
+  const PUBLIC_KEY = "fojdkdxGgdOcDioYp";
 
 
   const handleSubmit = async (event) => {
