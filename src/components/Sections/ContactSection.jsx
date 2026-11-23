@@ -45,8 +45,8 @@ const ContactSection = () => {
   }
 
 
-  const SERVICE_ID = "service_nsos828";
-  const TEMPLATE_ID = "template_9s2to4m";
+  const SERVICE_ID = "service_e13jakf";
+  const TEMPLATE_ID = "template_br0y8s4";
   const PUBLIC_KEY = "5vJT1QDohQIqCsVh5";
 
 
