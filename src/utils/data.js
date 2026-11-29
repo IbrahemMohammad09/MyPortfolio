@@ -17,17 +17,19 @@ import PROJECT2 from "../assets/images/SOE.webp";
 import Nexora from "../assets/images/nexora.PNG";
 import Car from "../assets/images/Car.PNG";
 
+
 export const SKILLS_CATEGORY = [
   {
     title: "Frontend",
     icon: Code2,
-    description: "Primary focus: React.js and modern frontend development",
+    description: "Frontend development with React.js and modern JavaScript",
     skills: [
       { name: "React.js" },
+      { name: "JavaScript (ES6+)" },
       { name: "React Router" },
+      { name: "Redux Toolkit" },
       { name: "Vite" },
       { name: "Framer Motion" },
-      { name: "JavaScript (ES6+)" },
       { name: "Tailwind CSS" },
       { name: "Bootstrap" },
       { name: "Material UI" },
@@ -36,18 +38,25 @@ export const SKILLS_CATEGORY = [
     ],
   },
   {
-    title: "Backend (Currently Learning)",
+    title: "Backend & APIs",
     icon: Server,
-    description: "Expanding backend development skills",
-    skills: [{ name: "Node.js" }, { name: "Express.js" }, { name: "MongoDB" }],
+    description: "Backend development using Node.js, Express.js, and MongoDB",
+    skills: [
+      { name: "Node.js" },
+      { name: "Express.js" },
+      { name: "MongoDB" },
+      { name: "REST APIs" },
+    ],
   },
 ];
 
 export const ADDITIONAL_SKILLS = [
-  "Figma (UI/UX)",
-  "REST APIs",
   "MySQL",
+  "Git",
+  "GitHub",
   "GitHub Actions",
+  "GitHub Desktop",
+  "Figma (UI/UX)",
 ];
 
 export const LANGUAGES = ["German (B1)", "English (B2)"];
@@ -102,7 +111,7 @@ export const PROJECTS = [
     id: 2,
     title: "Star Of Elegance",
     description:
-      "A frontend project for a furniture and interior design studio, featuring service and project pages, customer inquiry and order forms, and an admin dashboard for managing content and orders. Includes protected routes and Redux-based authentication state.",
+      "Frontend web application for an interior design studio, featuring service and project pages, customer inquiry and order forms, and an admin dashboard for managing content and orders.",
     image: PROJECT2,
     tags: [
       "React 18",
@@ -141,30 +150,44 @@ export const PROJECTS = [
   },
 ];
 
+
 export const JOURNEY_STEPS = [
   {
-    id: 3,
-    year: "Mar 2023 – Present",
-    title: "Web Development Lead",
+    id: 4,
+    year: "Mar 2025 – Present",
+    title: "Web Development Team Lead",
     company: {
       title: "Spark Engineering Company",
       url: "https://sparkcompany.tech/",
     },
     description:
-      "Full-time, fully remote role with the Syria-based company. I lead a five-member web development team, coordinate tasks and deadlines, maintain code quality and performance, and mentor team members.",
+      "Promoted to lead a three-member frontend development team. Coordinate tasks and deadlines, analyze technical requirements, participate in refinement sessions, mentor junior developers, and conduct code reviews and pull request reviews using Scrum and Agile methodologies.",
+    icon: Code2,
+    color: "bg-[#00FFFF]",
+  },
+  {
+    id: 3,
+    year: "Mar 2023 – Feb 2025",
+    title: "Junior Frontend Developer",
+    company: {
+      title: "Spark Engineering Company",
+      url: "https://sparkcompany.tech/",
+    },
+    description:
+      "Developed modern and responsive web applications using React.js and JavaScript (ES6+). Worked with React Router, Vite, Tailwind CSS, Framer Motion, and Redux Toolkit, integrating REST APIs and implementing new features.",
     icon: Code2,
     color: "bg-[#00FFFF]",
   },
   {
     id: 1,
-    year: "2016 - 2022",
-    title: "Bachelor's Degree",
+    year: "2016 – 2022",
+    title: "Higher Education Degree – Bachelor Level",
     company: {
-      title: "Tishreen University",
+      title: "Tishreen University (now University of Latakia)",
       url: "https://latakia-univ.edu.sy/",
     },
     description:
-      "Bachelor's degree in Information Engineering, specializing in Software Engineering and Systems Analysis. Final average: 70%.",
+      "Idjaza (Lizenz) in Informatik-Ingenieurwesen, specializing in Software Engineering and Information Systems. Assessed by ZAB as equivalent to a German higher education degree at Bachelor level. GPA: 3.8.",
     icon: GraduationCap,
     color: "bg-[#00BFFF]",
   },
