@@ -114,15 +114,21 @@ const AboutSections = () => {
                                 className={`text-lg leading-relaxed mb-6 ${isDarkMode ? "text-gray-300" : "text-gray-700"
                                     }`}
                             >
-                                I’m a frontend developer with more than three years of experience building web applications with React.js.
-                                Since March 2023, I’ve worked at Spark Engineering Company, where I currently serve as Web Development Lead.
+                                I’m an IT Software Developer and Full-Stack Web Developer with over
+                                three years of professional experience building modern web applications.
+                                I joined Spark Engineering Company in March 2023 as a Junior Frontend
+                                Developer and was promoted to Web Development Team Lead in March 2025.
                             </p>
                             <p
                                 className={`text-base leading-relaxed ${isDarkMode ? "text-gray-400" : "text-gray-600"
                                     }`}
                             >
-                                I lead a five-member web development team, coordinate tasks and deadlines, and help maintain code quality and performance.
-                                I also mentor team members and am currently expanding my skills in Node.js, Express.js, and MongoDB.
+                                My primary focus is frontend development with React.js and JavaScript.
+                                I currently lead a three-member frontend development team, coordinate
+                                tasks and deadlines, analyze technical requirements, mentor junior
+                                developers, and conduct code reviews. In addition, I have backend
+                                development skills in Node.js, Express.js, and MongoDB, enabling me
+                                to work across different areas of full-stack web development.
                             </p>
                         </motion.div>
 
