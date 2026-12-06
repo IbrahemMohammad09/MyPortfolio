@@ -1,18 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Poppins:wght@400;500;600&family=Roboto:ital,wght@0,100..900;1,100..900&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
+/* Class-based dark mode (ThemeContext toggles `dark` on <html>) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-    --font-display: "Urbanist" , sans-serif;
+    --font-display: "Urbanist", sans-serif;
 }
 
 @layer base {
     html {
         font-family: var(--font-display);
-
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
     }
 
     body {
-        background-color: #000000;
+        background-color: #030712; /* gray-950, avoids a flash while loading */
         overflow-x: hidden;
     }
+
+    ::selection {
+        background-color: rgb(59 130 246 / 0.35);
+    }
+
+    :focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+    }
+}
+
+/* Subtle dot-grid texture; fades out toward the edges */
+.dot-grid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgb(100 116 139 / 0.28) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
+}
+
+.dark .dot-grid::before {
+    background-image: radial-gradient(rgb(148 163 184 / 0.18) 1px, transparent 1px);
 }

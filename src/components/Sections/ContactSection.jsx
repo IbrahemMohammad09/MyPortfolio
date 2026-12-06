@@ -88,7 +88,7 @@ const ContactSection = () => {
       isDarkMode ? "bg-gray-900 text-white" : "bg-white text-gray-900"
     } relative overflow-hidden`}
   >
-    {/* Bckground Elements */}
+    {/* Background Elements */}
     <motion.div style={{ y }} className="absolute inset-0 overflow-hidden">
       <div
         className={`absolute top-20 left-1/4 w-72 h-72 rounded-full blur-3xl opacity-5 ${

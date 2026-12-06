@@ -1,225 +1,126 @@
-import { useRef } from "react"
-import {motion, useInView, useScroll, useTransform } from "framer-motion"
-
-import { useTheme } from "../../context/ThemeContext"
-import { ADDITIONAL_SKILLS, LANGUAGES, SKILLS_CATEGORY, STATS } from '../../utils/data'
+import { motion } from "framer-motion"
+import SectionHeader from "../SectionHeader"
+import CountUp from "../CountUp"
+import {
+  ADDITIONAL_SKILLS,
+  LANGUAGES,
+  SKILLS_CATEGORY,
+  STATS,
+} from "../../utils/data"
 import { containerVariants, itemVariants } from "../../utils/helper"
 
-
-const SkillsSections = () => {
-    const { isDarkMode } = useTheme();
-    const sectionRef = useRef(null);
-    const isInView = useInView(sectionRef, {once: true, margin: "-100px"})
-
-    const { scrollYProgress } = useScroll({
-        target: sectionRef,
-        offset: ["start end", "end start"],
-      });
-      
-
-    const y = useTransform (scrollYProgress, [0, 1], [100, -100]);
-
-  return <section
-    ref={sectionRef}
-    id="skills"
-    className={`relative pb-24 px-6 ${
-        isDarkMode ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-    }  overflow-hidden`}
-  >
-    {/* Background Elements */}
-    <motion.div style={{ y }} className="absolute inset-0 overflow-hidden">
-        <div
-            className={`absolute top-40 right-1/4 w-72 h-72 rounded-full blur-3xl opacity-15 ${
-                isDarkMode ? "bg-blue-500" : "bg-blue-400"
-            }`}
-        />
-        <div 
-            className={`absolute bottom-40 left-1/4 w-64 h-64 rounded-full  blur-3xl opacity-15 ${
-                isDarkMode ? "bg-purple-500" : "bg-purple-400"
-            }`}
-        />
-    </motion.div>
-
-    <div className="max-w-6xl mx-auto relative  z-10">
-        {/* Section header */}
-        <motion.div
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            variants={containerVariants}
-            className="text-center mb-20"
-        >
-            <motion.div
-                variants={itemVariants}
-                className={`text-sm uppercase tracking-widest ${
-                    isDarkMode ? "text-gray-500" : "text-gray-600"
-                } mb-4`}
-            >
-                Technical Expertise
-            </motion.div>
-
-            <motion.h2
-                variants={itemVariants}
-                className="text-3xl md:text-5xl font-light mb-6"
-            >
-                Skills &
-                <span className="text-blue-500 font-medium"> Technologies</span>
-            </motion.h2>
-
-            <motion.p
-                variants={itemVariants}
-                className={`text-lg ${
-                    isDarkMode ? "text-gray-400" : "text-gray-600"
-                } max-w-2xl mx-auto font-light`}
-            >
-                A React.js-focused toolkit, with backend technologies currently in development.
-            </motion.p>
-        </motion.div>
-
-        {/* Skills Grid */}
-        <motion.div
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            variants={containerVariants}
-            className="grid md:grid-cols-2 gap-8 lg:gap-12"
-        >
-            {SKILLS_CATEGORY.map((category) => (
-                <motion.div
-                    key={category.title}
-                    variants={itemVariants}
-                    className={`p-8 rounded-2xl border ${
-                        isDarkMode
-                            ? "bg-gray-900/50 border-gray-800 backdrop-blur-sm"
-                            : "bg-white/80 border-gray-200 backdrop-blur-sm"
-                    }`}
-                >
-                    {/* Categry Header */}
-                    <div className="flex items-center mb-6">
-                        <div
-                            className={`p-3 rounded-xl ${
-                                isDarkMode ? "bg-gary-800" : "bg-gray-100"
-                            } mr-4`}
-                        >   
-                            <category.icon size={24} className="text-blue-500" />
-                        </div>
-                        <div>
-                            <h3 className="text-xl font-medium mb-1">{category.title}</h3>
-                            <p
-                                className={`text-sm ${
-                                    isDarkMode ? "text-gray-400" : "text-gray-600"
-                                }`}
-                            >
-                                {category.description}
-                            </p>
-                        </div>
-                    </div>
-                    
-                    {/* Skills list */}
-                    <div className="flex flex-wrap gap-3">
-                        {category.skills.map((skill) => (
-                            <span
-                                key={skill.name}
-                                className={`rounded-full border px-4 py-2 text-sm ${
-                                    isDarkMode
-                                        ? "border-gray-700 bg-gray-800 text-gray-200"
-                                        : "border-gray-200 bg-gray-50 text-gray-700"
-                                }`}
-                            >
-                                {skill.name}
-                            </span>
-                        ))}
-                    </div>
-                </motion.div>
-            ))}
-        </motion.div> 
-
-        {/* Additional Skills */}
-        <motion.div
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            variants={containerVariants}
-            className="mt-16"
-        >
-            <motion.div variants={itemVariants} className="text-center mb-8">
-                <h3 className="text-xl font-medium mb-4">Additional Skills</h3>
-            </motion.div>
-
-            <motion.div
-                variants={itemVariants}
-                className="flex flex-wrap justify-center gap-3"
-            >
-                {ADDITIONAL_SKILLS.map((tech) => (
-                    <motion.span
-                        key={tech}
-                        whileHover={{ y: -2 , scale: 1.05}}
-                        className={`px-4 py-2 text-sm rounded-full border transition-all duration-300 ${
-                            isDarkMode 
-                                ? "bg-gray-900 border-gray-700 text-gray-300 hover:border-gray-600"
-                                : "bg-white border-gray-300 text-gray-700 hover:border-gary-400"
-                        }`}
-                    >
-                        {tech}
-                    </motion.span>
-                ))}
-            </motion.div>
-        </motion.div>
-
-        {/* Languages */}
-        <motion.div
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            variants={containerVariants}
-            className="mt-12"
-        >
-            <motion.div variants={itemVariants} className="text-center mb-8">
-                <h3 className="text-xl font-medium mb-4">Languages</h3>
-            </motion.div>
-
-            <motion.div
-                variants={itemVariants}
-                className="flex flex-wrap justify-center gap-3"
-            >
-                {LANGUAGES.map((language) => (
-                    <span
-                        key={language}
-                        className={`px-4 py-2 text-sm rounded-full border ${
-                            isDarkMode
-                                ? "bg-gray-900 border-gray-700 text-gray-300"
-                                : "bg-white border-gray-300 text-gray-700"
-                        }`}
-                    >
-                        {language}
-                    </span>
-                ))}
-            </motion.div>
-        </motion.div>
-
-        {/* Stats */}
-        <motion.div
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            variants={containerVariants}
-            className="mt-20 grid grid-cols-3  gap-8"
-        >
-            {STATS.map((stat) => (
-                <motion.div
-                    key={stat.label}
-                    variants={itemVariants}
-                    className="text-center"
-                >
-                    <div className="text-2xl md:text-3xl font-light text-blue-500 mb-2">
-                        {stat.number}
-                    </div>
-                    <div className={`text-sm ${
-                        isDarkMode ? "text-gray-400" : "text-gray-600"
-                    }`}>
-                        {stat.label}
-                    </div>
-                </motion.div>
-            ))}
-        </motion.div>
-    </div>
-    
-  </section>
+const viewProps = {
+  initial: "hidden",
+  whileInView: "visible",
+  viewport: { once: true, margin: "-80px" },
+  variants: containerVariants,
 }
+
+const cardClass =
+  "rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900/60"
+
+const SkillLabel = ({ name, icon: Icon }) => (
+  <span className="inline-flex items-center gap-2">
+    {Icon && <Icon size={16} className="shrink-0 text-blue-500" aria-hidden="true" />}
+    {name}
+  </span>
+)
+
+const chipClass =
+  "rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-sm text-gray-700 transition-colors hover:border-blue-500/60 hover:text-blue-600 dark:border-gray-700 dark:bg-gray-800/70 dark:text-gray-300 dark:hover:text-blue-400"
+
+const SkillsSections = () => (
+  <section
+    id="skills"
+    className="dot-grid relative scroll-mt-20 overflow-hidden bg-gray-50 px-6 py-24 text-gray-900 dark:bg-gray-950 dark:text-white"
+  >
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div className="absolute right-1/4 top-40 h-72 w-72 rounded-full bg-blue-400 opacity-15 blur-3xl dark:bg-blue-500" />
+      <div className="absolute bottom-40 left-1/4 h-64 w-64 rounded-full bg-purple-400 opacity-15 blur-3xl dark:bg-purple-500" />
+    </div>
+
+    <div className="relative z-10 mx-auto max-w-6xl">
+      <SectionHeader
+        eyebrow="Technical Expertise"
+        title="Skills &"
+        highlight="Technologies"
+        description="A React.js-focused toolkit, with backend technologies currently in development."
+      />
+
+      {/* Categories */}
+      <motion.div {...viewProps} className="grid gap-8 lg:grid-cols-2">
+        {SKILLS_CATEGORY.map(({ title, icon: Icon, description, skills }) => (
+          <motion.div key={title} variants={itemVariants} className={cardClass}>
+            <div className="mb-6 flex items-center gap-4">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-purple-500 text-white shadow-lg shadow-blue-500/20">
+                <Icon size={26} />
+              </div>
+              <div>
+                <h3 className="text-xl font-medium">{title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400">
+                  {description}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {skills.map(({ name, icon }) => (
+                <span key={name} className={chipClass}>
+                  <SkillLabel name={name} icon={icon} />
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+
+      {/* Tools + Languages */}
+      <motion.div {...viewProps} className="mt-8 grid gap-8 lg:grid-cols-3">
+        <motion.div variants={itemVariants} className={`${cardClass} lg:col-span-2`}>
+          <h3 className="mb-5 text-lg font-medium">Tools &amp; Additional Skills</h3>
+          <div className="flex flex-wrap gap-2.5">
+            {ADDITIONAL_SKILLS.map(({ name, icon }) => (
+              <motion.span
+                key={name}
+                whileHover={{ y: -2 }}
+                className={chipClass}
+              >
+                <SkillLabel name={name} icon={icon} />
+              </motion.span>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div variants={itemVariants} className={cardClass}>
+          <h3 className="mb-5 text-lg font-medium">Languages</h3>
+          <div className="flex flex-wrap gap-2.5">
+            {LANGUAGES.map((language) => (
+              <span key={language} className={chipClass}>
+                {language}
+              </span>
+            ))}
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Stats */}
+      <motion.div {...viewProps} className="mt-8 grid grid-cols-3 gap-4 sm:gap-8">
+        {STATS.map(({ number, label }) => (
+          <motion.div
+            key={label}
+            variants={itemVariants}
+            className="rounded-2xl border border-gray-200 bg-white px-4 py-8 text-center shadow-sm dark:border-gray-800 dark:bg-gray-900/60"
+          >
+            <div className="mb-2 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-3xl font-medium text-transparent md:text-5xl">
+              <CountUp value={number} />
+            </div>
+            <div className="text-xs text-gray-600 dark:text-gray-400 sm:text-sm">
+              {label}
+            </div>
+          </motion.div>
+        ))}
+      </motion.div>
+    </div>
+  </section>
+)
 
 export default SkillsSections

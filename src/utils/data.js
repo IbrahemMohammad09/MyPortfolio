@@ -8,9 +8,31 @@ import {
   Mail,
   MapPin,
   Phone,
+  Webhook,
 } from "lucide-react";
 
 import { FiGithub, FiLinkedin } from "react-icons/fi";
+import {
+  SiBootstrap,
+  SiCss3,
+  SiExpress,
+  SiFigma,
+  SiFramer,
+  SiGit,
+  SiGithub,
+  SiGithubactions,
+  SiHtml5,
+  SiJavascript,
+  SiMongodb,
+  SiMui,
+  SiMysql,
+  SiNodedotjs,
+  SiReact,
+  SiReactrouter,
+  SiRedux,
+  SiTailwindcss,
+  SiVite,
+} from "react-icons/si";
 
 import PROJECT1 from "../assets/images/SEA.webp";
 import PROJECT2 from "../assets/images/SOE.webp";
@@ -18,23 +40,28 @@ import Nexora from "../assets/images/nexora.PNG";
 import Car from "../assets/images/Car.PNG";
 
 
+// ---------------------------------------------------------------------------
+// Skills
+// To add a skill: add `{ name: "...", icon: SomeIcon }` to a list below.
+// (Icons: import from "react-icons/si" - search names at react-icons.github.io)
+// ---------------------------------------------------------------------------
 export const SKILLS_CATEGORY = [
   {
     title: "Frontend",
     icon: Code2,
     description: "Frontend development with React.js and modern JavaScript",
     skills: [
-      { name: "React.js" },
-      { name: "JavaScript (ES6+)" },
-      { name: "React Router" },
-      { name: "Redux Toolkit" },
-      { name: "Vite" },
-      { name: "Framer Motion" },
-      { name: "Tailwind CSS" },
-      { name: "Bootstrap" },
-      { name: "Material UI" },
-      { name: "CSS3" },
-      { name: "HTML5" },
+      { name: "React.js", icon: SiReact },
+      { name: "JavaScript (ES6+)", icon: SiJavascript },
+      { name: "React Router", icon: SiReactrouter },
+      { name: "Redux Toolkit", icon: SiRedux },
+      { name: "Vite", icon: SiVite },
+      { name: "Framer Motion", icon: SiFramer },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Bootstrap", icon: SiBootstrap },
+      { name: "Material UI", icon: SiMui },
+      { name: "CSS3", icon: SiCss3 },
+      { name: "HTML5", icon: SiHtml5 },
     ],
   },
   {
@@ -42,21 +69,21 @@ export const SKILLS_CATEGORY = [
     icon: Server,
     description: "Backend development using Node.js, Express.js, and MongoDB",
     skills: [
-      { name: "Node.js" },
-      { name: "Express.js" },
-      { name: "MongoDB" },
-      { name: "REST APIs" },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+      { name: "REST APIs", icon: Webhook },
     ],
   },
 ];
 
 export const ADDITIONAL_SKILLS = [
-  "MySQL",
-  "Git",
-  "GitHub",
-  "GitHub Actions",
-  "GitHub Desktop",
-  "Figma (UI/UX)",
+  { name: "MySQL", icon: SiMysql },
+  { name: "Git", icon: SiGit },
+  { name: "GitHub", icon: SiGithub },
+  { name: "GitHub Actions", icon: SiGithubactions },
+  { name: "GitHub Desktop", icon: SiGithub },
+  { name: "Figma (UI/UX)", icon: SiFigma },
 ];
 
 export const LANGUAGES = ["German (B1)", "English (B2)"];

@@ -1,4 +1,6 @@
 import React from 'react'
+import { MotionConfig } from 'framer-motion'
+import ScrollProgress from './components/ScrollProgress'
 import { ThemeProvider } from './context/ThemeContext'
 import Navbar from './components/Navbar'
 import HeroSections from './components/Sections/HeroSections'
@@ -10,17 +12,22 @@ import Footer from './components/Sections/Footer'
 
 const App = () => {
   return (
-      <ThemeProvider>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
         <div>
+          <ScrollProgress />
           <Navbar />
-          <HeroSections />
-          <SkillsSections />
-          <ProjectsSections />
-          <AboutSections />
-          <ContactSection />
+          <main>
+            <HeroSections />
+            <SkillsSections />
+            <ProjectsSections />
+            <AboutSections />
+            <ContactSection />
+          </main>
           <Footer />
         </div>
-      </ThemeProvider>
+      </MotionConfig>
+    </ThemeProvider>
 
   )
 }

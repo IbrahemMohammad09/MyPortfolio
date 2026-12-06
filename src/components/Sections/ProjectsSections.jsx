@@ -1,96 +1,44 @@
-import { useRef } from "react"
-import { motion, useInView } from "framer-motion"
-import {
-    ArrowUpRight,
-    Code2,
-    Globe,
-    Zap,
-    Users
-} from "lucide-react"
-
-import { useTheme } from "../../context/ThemeContext"
+import { motion } from "framer-motion"
+import SectionHeader from "../SectionHeader"
+import ProjectCard from "../ProjectCard"
 import { PROJECTS } from "../../utils/data"
-import ProjectCard from '../ProjectCard'
-import { containerVariants, itemVariants } from "../../utils/helper"
+import { containerVariants } from "../../utils/helper"
 
-const ProjectsSections = () => {
-    const { isDarkMode } = useTheme();
-    const sectionRef = useRef(null)
-    const isInView = useInView(sectionRef, {once: true, margin: "-100px"})
-
-  return <section
+const ProjectsSections = () => (
+  <section
     id="work"
-    ref={sectionRef}
-    className={`pb-24 px-6 ${
-        isDarkMode ? "bg-gray-95 text-white" : "bg-gray-50 text-gray-900"
-    } relative overflow-hidden`}
+    className="relative scroll-mt-20 overflow-hidden bg-white px-6 py-24 text-gray-900 dark:bg-gray-900 dark:text-white"
   >
-    {/* Bckground Elements */}
-    <div className="absolute inset-0 overflow-hidden">
-      <div
-          className={`absolute top-20 left-1/4 w-96 h-96 rounded-full blur-3xl opacity-5 ${
-            isDarkMode ? "bg-blue-500" : "bg-blue-400"
-          }`}
-      />
-      <div
-        className={`absolute bottom-20 right-1/4 w-80 h-80 rounded-full blur-3xl opacity-5 ${
-          isDarkMode ? "bg-purple-500" : "bg-purple-400"
-        }`}
-      />
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div className="absolute left-1/4 top-20 h-96 w-96 rounded-full bg-blue-400 opacity-10 blur-3xl dark:bg-blue-500" />
+      <div className="absolute bottom-20 right-1/4 h-80 w-80 rounded-full bg-purple-400 opacity-10 blur-3xl dark:bg-purple-500" />
     </div>
-    <div className="max-w-7xl mx-auto relative z-10 ">
 
-      {/* Section Header */}
+    <div className="relative z-10 mx-auto max-w-7xl">
+      <SectionHeader
+        eyebrow="Projects"
+        title="Recent"
+        highlight="Projects"
+        description="A collection of projects that showcase my expertise in building modern web applications and solving complex problems."
+      />
+
       <motion.div
         initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
         variants={containerVariants}
-        className="text-center mb-20"
+        className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
       >
-        <motion.div
-          variants={itemVariants}
-          className={`text-sm uppercase tracking-widest ${
-            isDarkMode ? "text-gray-500" : "text-gray-600"
-          } mb-4`}
-        >
-          Projects
-        </motion.div>
-
-        <motion.h2
-          variants={itemVariants}
-          className="text-3xl md:text-5xl font-light mb-6"
-        >
-          Recent
-          <span className="text-blue-500 font-medium"> Projects</span>
-        </motion.h2>
-
-        <motion.p
-          variants={itemVariants}
-          className={`text-lg ${
-            isDarkMode ? "text-gray-400" : "text-gray-600"
-          } max-w-2xl mx-auto font-light`}
-        >
-          A collection of projects that showcase my expertise in building modern web applications
-          and solving complex problems.
-        </motion.p>
-
-      </motion.div>
-      
-      {/* Projects Grid */}
-      <motion.div
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={containerVariants}
-        className="grid md:grid-cols-2 lg:grid-cols-2 gap-8"
-      >
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.id} project={project} isDarkMode={isDarkMode} />
+        {PROJECTS.map((project, index) => (
+          <ProjectCard
+            key={project.id}
+            project={project}
+            featured={index === 0}
+          />
         ))}
-
       </motion.div>
     </div>
-
   </section>
-}
+)
 
 export default ProjectsSections
