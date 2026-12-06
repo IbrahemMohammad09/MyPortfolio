@@ -136,7 +136,7 @@ const AboutSections = () => {
                         <motion.div variants={itemVariants} className="space-y-4">
                             <h3 className="text-xl font-medium mb-6">What I Love Building</h3>
                             <div className="grid gap-4">
-                                {PASSIONS.map((passion, index) => (
+                                {PASSIONS.map((passion) => (
                                     <motion.div
                                         key={passion.title}
                                         variants={itemVariants}
@@ -205,7 +205,7 @@ const AboutSections = () => {
                             />
 
                             <div className="space-y-8">
-                                {JOURNEY_STEPS.map((step, index) => (
+                                {JOURNEY_STEPS.map((step) => (
                                     <motion.div
                                         key={step.id}
                                         variants={stepVariants}

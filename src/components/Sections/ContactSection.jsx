@@ -10,7 +10,7 @@ import { useTheme } from "../../context/ThemeContext"
 import { CONTACT_INFO, SOCIAL_LINKS } from "../../utils/data"
 import { containerVariants, itemVariants } from "../../utils/helper"
 import TextInput from "../Input/TextInput"
-import SuccessModel from "../SuccessModel"
+import SuccessModal from "../SuccessModal"
 import emailjs from "@emailjs/browser";
 
 
@@ -45,9 +45,9 @@ const ContactSection = () => {
   }
 
 
-  const SERVICE_ID = "service_e13jakf";
-  const TEMPLATE_ID = "template_br0y8s4";
-  const PUBLIC_KEY = "fojdkdxGgdOcDioYp";
+  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_e13jakf";
+  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_br0y8s4";
+  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "fojdkdxGgdOcDioYp";
 
 
   const handleSubmit = async (event) => {
@@ -72,7 +72,7 @@ const ContactSection = () => {
         PUBLIC_KEY
       );
       setShowSuccess(true);
-      setFormData({ name: "", email: "", message: "" });
+      setFormData((prev) => ({ ...prev, name: "", email: "", message: "" }));
     } catch {
       setFormError("We couldn't send your message. Please try again or email me directly.");
     } finally {
@@ -112,7 +112,7 @@ const ContactSection = () => {
         >
           <motion.div
             variants={itemVariants}
-            className={`text-sm uppercase traking-widest ${
+            className={`text-sm uppercase tracking-widest ${
               isDarkMode ? "text-gray-500" : "text-gray-600"
             } mb-4`}
           >
@@ -124,7 +124,7 @@ const ContactSection = () => {
             className="text-3xl md:text-5xl font-light mb-6"
           >
             Get In{" "}
-            <span className="text-blue-500 font medium">Touch</span>
+            <span className="text-blue-500 font-medium">Touch</span>
           </motion.h2>
 
           <motion.p
@@ -247,7 +247,7 @@ const ContactSection = () => {
             <motion.div variants={itemVariants}>
               <h3 className="text-2xl font-medium mb-6">Contact Information</h3>
               <div className="space-y-4">
-                {CONTACT_INFO.map((info, index) => (
+                {CONTACT_INFO.map((info) => (
                   <motion.div
                     key={info.label}
                     variants={itemVariants}
@@ -368,7 +368,7 @@ const ContactSection = () => {
         </motion.div> */}
       </div>
       
-      <SuccessModel 
+      <SuccessModal 
         showSuccess={showSuccess} 
         setShowSuccess={setShowSuccess} 
         isDarkMode={isDarkMode}

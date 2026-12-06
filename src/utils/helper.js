@@ -2,7 +2,7 @@ export const containerVariants = {
     hidden : { opacity: 0},
     visible: {
         opacity: 1,
-        transitions: {
+        transition: {
             staggerChildren: 0.2,
             delayChildren: 0.3,
         }

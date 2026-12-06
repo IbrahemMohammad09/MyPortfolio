@@ -82,7 +82,7 @@ const SkillsSections = () => {
             variants={containerVariants}
             className="grid md:grid-cols-2 gap-8 lg:gap-12"
         >
-            {SKILLS_CATEGORY.map((category, categoryIndex) => (
+            {SKILLS_CATEGORY.map((category) => (
                 <motion.div
                     key={category.title}
                     variants={itemVariants}
@@ -200,7 +200,7 @@ const SkillsSections = () => {
             variants={containerVariants}
             className="mt-20 grid grid-cols-3  gap-8"
         >
-            {STATS.map((stat,index) => (
+            {STATS.map((stat) => (
                 <motion.div
                     key={stat.label}
                     variants={itemVariants}

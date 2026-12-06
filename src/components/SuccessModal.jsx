@@ -4,7 +4,7 @@ import {
 } from 'framer-motion'
 import { CheckCircle, X, Sparkles } from 'lucide-react'
 
-const SuccessModel = ({ showSuccess, setShowSuccess, isDarkMode }) => {
+const SuccessModal = ({ showSuccess, setShowSuccess, isDarkMode }) => {
   return <AnimatePresence>
     {showSuccess && (
       <motion.div
@@ -78,4 +78,4 @@ const SuccessModel = ({ showSuccess, setShowSuccess, isDarkMode }) => {
   </AnimatePresence>
 }
 
-export default SuccessModel
+export default SuccessModal

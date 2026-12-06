@@ -2,7 +2,7 @@ import { motion } from "framer-motion"
 import { ExternalLink } from "lucide-react"
 import { FiGithub } from "react-icons/fi"
 
-const ProjectCard = ({ project, index, isDarkMode }) => {
+const ProjectCard = ({ project, isDarkMode }) => {
   const isCompleted = project.status === "Completed"
 
   const cardVariants = {

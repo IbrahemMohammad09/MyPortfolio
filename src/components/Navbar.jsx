@@ -2,7 +2,6 @@ import React from 'react'
 import { useState } from 'react'
 import {
   motion,
-  useScroll,
   AnimatePresence,
 } from "framer-motion";
 import {
@@ -15,7 +14,7 @@ import {
 import { useTheme } from '../context/ThemeContext';
 
 const Navbar = () => {
-  const {isDarkMode , toggleDarkMode} = useTheme();
+  const {isDarkMode , setTheme} = useTheme();
   const [isMenuOpen , setIsMenuOpen] = useState(false);
 
   const scrollToSection = (sectionId) => {
@@ -75,7 +74,7 @@ const Navbar = () => {
           <motion.button
             whileHover={{ scale: 1.05}}
             whileTap={{ scale: 0.95}}
-            onClick={() => toggleDarkMode(isDarkMode ? "light" : "dark")}
+            onClick={() => setTheme(isDarkMode ? "light" : "dark")}
             aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
             aria-pressed={isDarkMode}
             className={`p-2 rounded-full transition-colors ${
@@ -95,7 +94,7 @@ const Navbar = () => {
           <motion.button
             whileHover={{ scale: 1.05}}
             whileTap={{ scale: 0.95}}
-            onClick={() => toggleDarkMode(isDarkMode ? "light" : "dark")}
+            onClick={() => setTheme(isDarkMode ? "light" : "dark")}
             aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
             aria-pressed={isDarkMode}
             className={`p-2 rounded-full transition-colors ${
