@@ -8,7 +8,7 @@ import PROFILE_PIC from "../../assets/images/me.png"
 import Typewriter from "../Typewriter"
 
 const ROLES = ["Full-Stack Developer", "React Developer", "Web Team Lead"]
-const HIGHLIGHTS = ["3+ years experience", "Team Lead at Spark Engineering", "React · Node.js"]
+const HIGHLIGHTS = ["3+ years experience", "Full-Stack-Webentwickler", "React · Node.js · MongoDB"]
 
 // The CV lives in src/assets/cv/. Replace the PDF there to update the download.
 const CV_FILES = import.meta.glob("../../assets/cv/*.pdf", {
@@ -47,25 +47,22 @@ const HeroSections = () => {
   return (
     <section
       id="home"
-      className={`dot-grid relative min-h-screen flex items-center overflow-hidden px-6 pt-24 pb-16 transition-colors duration-500 ${
-        isDarkMode ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
-      }`}
+      className={`dot-grid relative min-h-screen flex items-center overflow-hidden px-6 pt-24 pb-16 transition-colors duration-500 ${isDarkMode ? "bg-gray-950 text-white" : "bg-gray-50 text-gray-900"
+        }`}
     >
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <motion.div
           animate={{ scale: [1, 1.15, 1] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className={`absolute top-20 right-10 h-72 w-72 rounded-full blur-3xl opacity-20 ${
-            isDarkMode ? "bg-blue-500" : "bg-blue-400"
-          }`}
+          className={`absolute top-20 right-10 h-72 w-72 rounded-full blur-3xl opacity-20 ${isDarkMode ? "bg-blue-500" : "bg-blue-400"
+            }`}
         />
         <motion.div
           animate={{ scale: [1.15, 1, 1.15] }}
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-          className={`absolute bottom-10 left-10 h-64 w-64 rounded-full blur-3xl opacity-20 ${
-            isDarkMode ? "bg-purple-500" : "bg-purple-400"
-          }`}
+          className={`absolute bottom-10 left-10 h-64 w-64 rounded-full blur-3xl opacity-20 ${isDarkMode ? "bg-purple-500" : "bg-purple-400"
+            }`}
         />
       </div>
 
@@ -83,9 +80,8 @@ const HeroSections = () => {
           <div className="relative">
             <motion.div
               whileHover={{ scale: 1.03 }}
-              className={`h-40 w-40 overflow-hidden rounded-3xl border-4 shadow-2xl sm:h-48 sm:w-48 lg:h-96 lg:w-80 ${
-                isDarkMode ? "border-gray-800" : "border-white"
-              }`}
+              className={`h-40 w-40 overflow-hidden rounded-3xl border-4 shadow-2xl sm:h-48 sm:w-48 lg:h-96 lg:w-80 ${isDarkMode ? "border-gray-800" : "border-white"
+                }`}
             >
               <img
                 src={PROFILE_PIC}
@@ -117,9 +113,8 @@ const HeroSections = () => {
         >
           <motion.div
             variants={itemVariants}
-            className={`mb-4 text-sm font-medium uppercase tracking-widest ${
-              isDarkMode ? "text-blue-400" : "text-blue-600"
-            }`}
+            className={`mb-4 text-sm font-medium uppercase tracking-widest ${isDarkMode ? "text-blue-400" : "text-blue-600"
+              }`}
           >
             <Typewriter words={ROLES} />
           </motion.div>
@@ -135,14 +130,6 @@ const HeroSections = () => {
             that matter
           </motion.h1>
 
-          <motion.p
-            variants={itemVariants}
-            className={`mx-auto mb-6 max-w-xl text-base font-light leading-relaxed sm:text-lg lg:mx-0 lg:text-xl ${muted}`}
-          >
-            3+ years building modern web applications with React and Node.js. I lead
-            a frontend team and turn ideas into fast, polished products.
-          </motion.p>
-
           <motion.ul
             variants={itemVariants}
             className="mb-10 flex flex-wrap justify-center gap-2 lg:justify-start"
@@ -150,11 +137,10 @@ const HeroSections = () => {
             {HIGHLIGHTS.map((item) => (
               <li
                 key={item}
-                className={`rounded-full border px-3 py-1 text-xs font-medium ${
-                  isDarkMode
+                className={`rounded-full border px-3 py-1 text-xs font-medium ${isDarkMode
                     ? "border-gray-800 bg-gray-900/60 text-gray-300"
                     : "border-gray-200 bg-white text-gray-700"
-                }`}
+                  }`}
               >
                 {item}
               </li>
@@ -177,11 +163,10 @@ const HeroSections = () => {
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => scrollToSection("contact")}
-              className={`rounded-full border px-8 py-3.5 text-sm font-medium uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${
-                isDarkMode
+              className={`rounded-full border px-8 py-3.5 text-sm font-medium uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${isDarkMode
                   ? "border-gray-700 text-gray-300 hover:border-gray-500"
                   : "border-gray-300 text-gray-700 hover:border-gray-500"
-              }`}
+                }`}
             >
               Get in Touch
             </motion.button>
@@ -211,11 +196,10 @@ const HeroSections = () => {
                 target={url.startsWith("http") ? "_blank" : undefined}
                 rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
                 whileHover={{ y: -3, scale: 1.1 }}
-                className={`rounded-full p-3 transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 ${
-                  isDarkMode
+                className={`rounded-full p-3 transition-colors focus-visible:outline-2 focus-visible:outline-blue-500 ${isDarkMode
                     ? "text-gray-400 hover:bg-gray-800 hover:text-white"
                     : "text-gray-600 hover:bg-gray-200 hover:text-gray-900"
-                }`}
+                  }`}
               >
                 <Icon size={20} />
               </motion.a>
@@ -230,9 +214,8 @@ const HeroSections = () => {
         aria-label="Scroll to skills"
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className={`absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block ${
-          isDarkMode ? "text-gray-600" : "text-gray-400"
-        }`}
+        className={`absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block ${isDarkMode ? "text-gray-600" : "text-gray-400"
+          }`}
       >
         <ArrowDown size={20} />
       </motion.button>

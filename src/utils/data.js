@@ -211,7 +211,6 @@ export const PROJECTS = [
 
 ];
 
-
 export const JOURNEY_STEPS = [
   {
     id: 4,
