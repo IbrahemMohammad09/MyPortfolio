@@ -18,6 +18,7 @@
     body {
         background-color: #030712; /* gray-950, avoids a flash while loading */
         overflow-x: hidden;
+        position: relative; /* lets Framer Motion's useScroll measure offsets correctly */
     }
 
     ::selection {

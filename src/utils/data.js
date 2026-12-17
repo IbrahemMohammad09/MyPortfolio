@@ -120,6 +120,36 @@ export const PROJECTS = [
     category: "Front End",
   },
   {
+    id: 5,
+    title: "Multi-Vendor E-Commerce & Logistics Core",
+    description:
+      "A localized (English & German) backend for a multi-vendor marketplace: JWT auth with refresh-token rotation, role-based access for customers, vendors, admins and delivery staff, bilingual product data, inventory control that prevents overselling, and order and shipment tracking.",
+    architecture: "Express → MongoDB · JWT + RBAC · i18n (EN/DE)",
+    endpoints: [
+      "POST /auth/register · /login · /refresh",
+      "GET  /products?search=&sort=&page=",
+      "POST /cart · /orders",
+      "PATCH /vendor/inventory/:id",
+      "GET  /admin/analytics",
+      "PATCH /delivery/shipments/:id",
+    ],
+    tags: [
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "RBAC",
+      "i18n",
+      "Zod",
+      "Helmet",
+    ],
+    liveUrl: "",
+    repositoryUrl: "https://github.com/IbrahemMohammad09/nexus-cart-backend",
+    status: "In Development",
+    category: "Back End",
+  },
+  {
     id: 4,
     title: "NEXORA",
     description:
