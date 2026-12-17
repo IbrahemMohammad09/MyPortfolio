@@ -32,6 +32,7 @@ import {
   SiRedux,
   SiTailwindcss,
   SiVite,
+  SiClaude,
 } from "react-icons/si";
 
 import PROJECT1 from "../assets/images/SEA.webp";
@@ -84,6 +85,8 @@ export const ADDITIONAL_SKILLS = [
   { name: "GitHub Actions", icon: SiGithubactions },
   { name: "GitHub Desktop", icon: SiGithub },
   { name: "Figma (UI/UX)", icon: SiFigma },
+  { name: "Claude AI", icon: SiClaude },
+  { name: "Claude Code", icon: SiClaude }
 ];
 
 export const LANGUAGES = ["German (B1)", "English (B2)"];
@@ -95,6 +98,27 @@ export const STATS = [
 ];
 
 export const PROJECTS = [
+  {
+    id: 1,
+    title: "Car Rental Demo",
+    description:
+      "A bilingual Arabic/English car rental web application with vehicle search, custom booking workflows, and a demo dashboard for managing vehicles, brands, and reservations. Uses localStorage for browser-based data persistence.",
+    image: Car,
+    tags: [
+      "React 18",
+      "React Router",
+      "Vite",
+      "Bootstrap",
+      "Material UI",
+      "Tailwind CSS",
+      "i18next",
+      "Framer Motion",
+    ],
+    liveUrl: "https://ibrahemmohammad09.github.io/Car/",
+    repositoryUrl: "https://github.com/IbrahemMohammad09/Car",
+    status: "Completed",
+    category: "Front End",
+  },
   {
     id: 4,
     title: "NEXORA",
@@ -111,7 +135,7 @@ export const PROJECTS = [
     ],
     liveUrl: "https://ibrahemmohammad09.github.io/NEXORA/",
     repositoryUrl: "https://github.com/IbrahemMohammad09/NEXORA",
-    status: "In Development",
+    status: "Completed",
     category: "Front End",
   },
   {
@@ -154,27 +178,7 @@ export const PROJECTS = [
     status: "Completed",
     category: "Front End",
   },
-  {
-    id: 1,
-    title: "Car Rental Demo",
-    description:
-      "A bilingual Arabic/English car rental web application with vehicle search, custom booking workflows, and a demo dashboard for managing vehicles, brands, and reservations. Uses localStorage for browser-based data persistence.",
-    image: Car,
-    tags: [
-      "React 18",
-      "React Router",
-      "Vite",
-      "Bootstrap",
-      "Material UI",
-      "Tailwind CSS",
-      "i18next",
-      "Framer Motion",
-    ],
-    liveUrl: "https://ibrahemmohammad09.github.io/Car/",
-    repositoryUrl: "https://github.com/IbrahemMohammad09/Car",
-    status: "Completed",
-    category: "Front End",
-  },
+
 ];
 
 
