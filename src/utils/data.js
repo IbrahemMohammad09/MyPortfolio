@@ -33,6 +33,7 @@ import {
   SiTailwindcss,
   SiVite,
   SiClaude,
+  SiPostgresql,
 } from "react-icons/si";
 
 import PROJECT1 from "../assets/images/SEA.webp";
@@ -72,8 +73,9 @@ export const SKILLS_CATEGORY = [
     skills: [
       { name: "Node.js", icon: SiNodedotjs },
       { name: "Express.js", icon: SiExpress },
-      { name: "MongoDB", icon: SiMongodb },
       { name: "REST APIs", icon: Webhook },
+      { name: "MongoDB", icon: SiMongodb }, 
+      { name: "PostgreSQL", icon: SiPostgresql },
     ],
   },
 ];
